@@ -43,6 +43,8 @@ New modules will be added here, one folder per addon.
 
 ## Fulfilment Copilot (`fulfilment_copilot`)
 
+Full usage guide, install steps and a manual test walkthrough: [fulfilment_copilot/README.md](fulfilment_copilot/README.md). Quick start for testing: `docker compose up`, then open http://localhost:8069.
+
 Answers "when can we really deliver this?" while the salesperson is still writing the quote.
 
 **Phase 1 (this version)** - on a quotation click **Check Promise Date**. For each line it looks at:
