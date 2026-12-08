@@ -70,7 +70,8 @@ class SaleOrderLine(models.Model):
         if not product.is_storable:
             return res
         wh = order.warehouse_id
-        qty = self.product_uom._compute_quantity(self.product_uom_qty, product.uom_id)
+        uom = self.product_uom_id if "product_uom_id" in self._fields else self.product_uom  # renamed in 19
+        qty = uom._compute_quantity(self.product_uom_qty, product.uom_id)
         free = product.with_context(warehouse_id=wh.id).free_qty
         short = max(qty - free, 0.0)
         res.update(free=free, short=short)

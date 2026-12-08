@@ -19,9 +19,7 @@ class LibraryBook(models.Model):
     active = fields.Boolean(default=True)
     display_info = fields.Char(compute="_compute_display_info")
 
-    _sql_constraints = [
-        ("isbn_unique", "UNIQUE(isbn)", "A book with this ISBN already exists."),
-    ]
+    _isbn_unique = models.Constraint("UNIQUE(isbn)", "A book with this ISBN already exists.")
 
     @api.depends("name", "pages")
     def _compute_display_info(self):

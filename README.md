@@ -1,7 +1,7 @@
 # Odoo Custom Modules
 
 A collection of custom Odoo addons built to practice and showcase Odoo module development
-(models, views, security, business logic). Targets **Odoo 18.0** (Community).
+(models, views, security, business logic). Targets **Odoo 19.0** (Community).
 
 ## Modules
 
