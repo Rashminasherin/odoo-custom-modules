@@ -88,6 +88,5 @@ class CopilotOrderRisk(models.Model):
         for rec in existing.values():  # no longer confirmed (cancelled, etc.)
             rec.unlink()
 
-    @api.model
-    def action_refresh(self):
+    def action_refresh(self):  # not @api.model: list buttons pass ids
         self._refresh()
