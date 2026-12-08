@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_copilot" model="ir.ui.view">
+        <field name="name">sale.order.form.copilot</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_copilot_check" type="object" string="Check Promise Date"
+                        invisible="state not in ('draft', 'sent')"/>
+                <button name="action_copilot_apply" type="object" string="Apply as Delivery Date"
+                        invisible="not copilot_promise_date or state not in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="inside">
+                <field name="copilot_shortage_qty" optional="show"/>
+                <field name="copilot_promise_date" optional="show"/>
+                <field name="copilot_source" optional="hide"/>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']" position="after">
+                <page string="Fulfilment Copilot" name="fulfilment_copilot">
+                    <group>
+                        <field name="copilot_promise_date"/>
+                        <field name="copilot_summary" nolabel="0"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
