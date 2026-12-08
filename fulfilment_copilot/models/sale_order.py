@@ -23,7 +23,8 @@ class SaleOrder(models.Model):
             lines = order.order_line.filtered(lambda l: not l.display_type and l.product_id)
             report, dates, unknown, others, net, cost = [], [], False, {}, 0.0, 0.0
             for line in lines:
-                r, c = line._copilot_compute(), line._copilot_costs()
+                # sudo: salespeople usually lack Inventory/Manufacturing/Purchase rights, but need the supply picture
+                r, c = line.sudo()._copilot_compute(), line.sudo()._copilot_costs()
                 line.write({
                     "copilot_free_qty": r["free"], "copilot_shortage_qty": r["short"],
                     "copilot_promise_date": r["date"], "copilot_source": r["source"],
