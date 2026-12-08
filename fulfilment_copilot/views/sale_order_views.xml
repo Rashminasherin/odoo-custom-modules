@@ -15,14 +15,44 @@
                 <field name="copilot_shortage_qty" optional="show"/>
                 <field name="copilot_promise_date" optional="show"/>
                 <field name="copilot_source" optional="hide"/>
+                <field name="copilot_margin_pct" optional="show"/>
+                <field name="copilot_advice" optional="hide"/>
             </xpath>
             <xpath expr="//page[@name='order_lines']" position="after">
                 <page string="Fulfilment Copilot" name="fulfilment_copilot">
                     <group>
                         <field name="copilot_promise_date"/>
+                        <field name="copilot_margin_pct"/>
+                        <field name="copilot_priority_score"/>
                         <field name="copilot_summary" nolabel="0"/>
                     </group>
                 </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_partner_form_copilot" model="ir.ui.view">
+        <field name="name">res.partner.form.copilot</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']" position="inside">
+                <group string="Fulfilment Copilot">
+                    <field name="copilot_tier"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_form_copilot" model="ir.ui.view">
+        <field name="name">product.template.form.copilot</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_information']" position="inside">
+                <group string="Fulfilment Copilot">
+                    <field name="copilot_scrap_pct"/>
+                </group>
             </xpath>
         </field>
     </record>

@@ -7,7 +7,7 @@ A collection of custom Odoo addons built to practice and showcase Odoo module de
 
 | Module | Description |
 |---|---|
-| `fulfilment_copilot` | Sales + Inventory + Manufacturing: realistic promise dates on quotations (phase 1 of 3, see below). |
+| `fulfilment_copilot` | Sales + Inventory + Manufacturing: realistic promise dates on quotations (phases 1-2 of 3, see below). |
 | `library_management` | Starter example: manage library books (model, list/form views, menu, access rights). |
 
 ## Module structure
@@ -55,6 +55,11 @@ The order gets the latest line date, plus a list of other orders waiting on the 
 
 Known limits: no work-centre capacity yet, BoM component quantities are not UoM-converted, lead times are calendar days.
 
-**Planned:** phase 2 - margin from BoM cost/scrap, make-or-buy, scarce-stock allocation by margin and customer tier. Phase 3 - risk score and alerts dashboard for confirmed orders.
+**Phase 2** - the same button also shows:
+- **True margin %** per line and per order, using the cheaper of make cost (BoM materials x `Expected Scrap %` on the product + operation time x work-centre hourly cost) and buy cost (vendor price). Discounts are included. Warns below `fulfilment_copilot.min_margin` (system parameter, default 10).
+- **Make or Buy** advice per line (cheaper option and the per-unit difference).
+- **Priority score** (0-99) = customer tier (set on the partner: 0/10/20/35) + margin (capped 50) + urgency (up to 14 for a near delivery date). When orders compete for scarce stock, they are ranked by it. This is advice only: reservations are not changed.
+
+**Planned (phase 3):** risk score and alerts dashboard for confirmed orders. risk score and alerts dashboard for confirmed orders.
 
 Tests: `fulfilment_copilot/tests/test_utils.py` (pure Python, also runs under Odoo's test runner).

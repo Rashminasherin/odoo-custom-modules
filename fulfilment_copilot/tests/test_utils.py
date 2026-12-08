@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from ..utils import pick_incoming_date
+from ..utils import margin_pct, pick_incoming_date, priority_score
 
 D = date
 
@@ -16,3 +16,15 @@ class TestPickIncomingDate(unittest.TestCase):
 
     def test_never_covered(self):
         self.assertIsNone(pick_incoming_date(50, [(D(2026, 1, 9), 10)]))
+
+
+class TestScoring(unittest.TestCase):
+    def test_margin(self):
+        self.assertAlmostEqual(margin_pct(200, 150), 25.0)
+        self.assertEqual(margin_pct(0, 10), 0.0)
+
+    def test_priority_caps_and_order(self):
+        self.assertEqual(priority_score("standard", 0), 0)
+        self.assertEqual(priority_score("strategic", 80, -3), 35 + 50 + 14)
+        self.assertGreater(priority_score("gold", 10, 2), priority_score("silver", 10, 2))
+        self.assertEqual(priority_score("standard", 10, 30), 10)
