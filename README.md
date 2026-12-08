@@ -7,7 +7,7 @@ A collection of custom Odoo addons built to practice and showcase Odoo module de
 
 | Module | Description |
 |---|---|
-| `fulfilment_copilot` | Sales + Inventory + Manufacturing: realistic promise dates on quotations (phases 1-2 of 3, see below). |
+| `fulfilment_copilot` | Sales + Inventory + Manufacturing: realistic promise dates on quotations (phases 1-3, see below). |
 | `library_management` | Starter example: manage library books (model, list/form views, menu, access rights). |
 
 ## Module structure
@@ -60,6 +60,8 @@ Known limits: no work-centre capacity yet, BoM component quantities are not UoM-
 - **Make or Buy** advice per line (cheaper option and the per-unit difference).
 - **Priority score** (0-99) = customer tier (set on the partner: 0/10/20/35) + margin (capped 50) + urgency (up to 14 for a near delivery date). When orders compete for scarce stock, they are ranked by it. This is advice only: reservations are not changed.
 
-**Planned (phase 3):** risk score and alerts dashboard for confirmed orders. risk score and alerts dashboard for confirmed orders.
+**Phase 3** - **Sales > Order Risk** lists confirmed orders that still have goods to deliver, scored 0-100: overdue days (5 each, max 40) + share of units not reserved (max 30) + incoming supply arriving after the delivery date or missing (30). Levels: low < 20, medium, high >= 45, critical >= 70. A daily cron (and opening the menu) refreshes it; when an order turns high or critical, the salesperson gets a to-do activity on the order. Filters: High and Critical, My Orders; grouping by level or customer; bar graph.
+
+Limit: refreshing on menu open scans all confirmed orders, which is fine for small and medium databases; rely on the cron only for very large ones. risk score and alerts dashboard for confirmed orders.
 
 Tests: `fulfilment_copilot/tests/test_utils.py` (pure Python, also runs under Odoo's test runner).

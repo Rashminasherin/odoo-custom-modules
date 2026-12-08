@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_copilot_order_risk_user,copilot.order.risk.user,model_copilot_order_risk,sales_team.group_sale_salesman,1,0,0,0
+access_copilot_order_risk_manager,copilot.order.risk.manager,model_copilot_order_risk,sales_team.group_sale_manager,1,0,0,0

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="copilot_order_risk_view_list" model="ir.ui.view">
+        <field name="name">copilot.order.risk.list</field>
+        <field name="model">copilot.order.risk</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="level in ('high', 'critical')" decoration-warning="level == 'medium'">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="user_id" optional="show"/>
+                <field name="deadline"/>
+                <field name="overdue_days"/>
+                <field name="unreserved_qty"/>
+                <field name="risk_score"/>
+                <field name="level" widget="badge"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="copilot_order_risk_view_form" model="ir.ui.view">
+        <field name="name">copilot.order.risk.form</field>
+        <field name="model">copilot.order.risk</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                            <field name="deadline"/>
+                        </group>
+                        <group>
+                            <field name="level"/>
+                            <field name="risk_score"/>
+                            <field name="overdue_days"/>
+                            <field name="unreserved_qty"/>
+                        </group>
+                    </group>
+                    <field name="reason"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="copilot_order_risk_view_search" model="ir.ui.view">
+        <field name="name">copilot.order.risk.search</field>
+        <field name="model">copilot.order.risk</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <filter name="high" string="High and Critical" domain="[('level', 'in', ('high', 'critical'))]"/>
+                <filter name="mine" string="My Orders" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="by_level" string="Level" context="{'group_by': 'level'}"/>
+                    <filter name="by_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="copilot_order_risk_view_graph" model="ir.ui.view">
+        <field name="name">copilot.order.risk.graph</field>
+        <field name="model">copilot.order.risk</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="level"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="copilot_order_risk_action" model="ir.actions.act_window">
+        <field name="name">Order Risk</field>
+        <field name="res_model">copilot.order.risk</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="context">{'search_default_high': 1}</field>
+    </record>
+
+    <record id="copilot_order_risk_open" model="ir.actions.server">
+        <field name="name">Order Risk</field>
+        <field name="model_id" ref="model_copilot_order_risk"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+
+    <menuitem id="copilot_order_risk_menu" name="Order Risk" parent="sale.sale_menu_root"
+              action="copilot_order_risk_open" sequence="95"/>
+</odoo>

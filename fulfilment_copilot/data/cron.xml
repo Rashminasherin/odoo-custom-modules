@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_copilot_order_risk" model="ir.cron">
+        <field name="name">Fulfilment Copilot: refresh order risk</field>
+        <field name="model_id" ref="model_copilot_order_risk"/>
+        <field name="state">code</field>
+        <field name="code">model._refresh()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>
