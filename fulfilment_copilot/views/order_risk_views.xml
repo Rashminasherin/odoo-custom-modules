@@ -5,6 +5,9 @@
         <field name="model">copilot.order.risk</field>
         <field name="arch" type="xml">
             <list create="0" edit="0" decoration-danger="level in ('high', 'critical')" decoration-warning="level == 'medium'">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" display="always"/>
+                </header>
                 <field name="order_id"/>
                 <field name="partner_id"/>
                 <field name="user_id" optional="show"/>
@@ -78,13 +81,6 @@
         <field name="context">{'search_default_high': 1}</field>
     </record>
 
-    <record id="copilot_order_risk_open" model="ir.actions.server">
-        <field name="name">Order Risk</field>
-        <field name="model_id" ref="model_copilot_order_risk"/>
-        <field name="state">code</field>
-        <field name="code">action = model.action_open()</field>
-    </record>
-
     <menuitem id="copilot_order_risk_menu" name="Order Risk" parent="sale.sale_menu_root"
-              action="copilot_order_risk_open" sequence="95"/>
+              action="copilot_order_risk_action" sequence="95"/>
 </odoo>

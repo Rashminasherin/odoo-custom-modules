@@ -89,6 +89,5 @@ class CopilotOrderRisk(models.Model):
             rec.unlink()
 
     @api.model
-    def action_open(self):
+    def action_refresh(self):
         self._refresh()
-        return self.env["ir.actions.act_window"]._for_xml_id("fulfilment_copilot.copilot_order_risk_action")

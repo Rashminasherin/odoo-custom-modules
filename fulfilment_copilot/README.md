@@ -10,7 +10,7 @@ Works across Sales, Inventory, Purchase and Manufacturing.
 | Quotation | Click **Check Promise Date** | For each line: free stock, else incoming receipts (after orders already waiting), else manufacturing (BoM time + short components), else vendor lead time. Order promise date = latest line date. |
 | Quotation | Same click | True margin % (cheaper of make/buy cost, discounts included), make-or-buy advice, warning below the minimum margin, priority ranking against orders competing for the same stock. |
 | Quotation | **Apply as Delivery Date** | Copies the promise date to the delivery date. |
-| Sales > Order Risk | Open the menu | Scores confirmed orders still to be delivered (0-100) with reasons. A daily cron refreshes it and creates a to-do for the salesperson when an order becomes High or Critical. |
+| Sales > Order Risk | Click **Refresh** | Scores confirmed orders still to be delivered (0-100) with reasons. A daily cron refreshes it and creates a to-do for the salesperson when an order becomes High or Critical. |
 
 Settings: customer tier on the partner (Sales & Purchase tab), **Expected Scrap %** on the product (General Information tab), system parameter `fulfilment_copilot.min_margin` (default 10).
 
@@ -33,10 +33,10 @@ Prepare: in Inventory, make sure the warehouse is set up. For every product belo
 5. **Margin.** On product D set Expected Scrap % to 5 and quote it with a 30% discount. Expect True Margin % to drop and a warning if under 10%.
 6. **No supply.** Product G with no stock, no vendor, no BoM. Expect source "No supply found", no promise date, and a warning.
 7. **Competition and priority.** Set partner tiers (Gold, Standard). Confirm a sale order for product B that exceeds free stock, then quote the same product for another customer and click Check Promise Date on both. Expect a ranked list "Scarce stock: N orders compete" with scores.
-8. **Risk dashboard.** With the confirmed order from step 7 and a delivery date in the past, open Sales > Order Risk. Expect the order with overdue days and reason text. Run the cron from Settings > Technical > Scheduled Actions to test the to-do activity.
+8. **Risk dashboard.** With the confirmed order from step 7 and a delivery date in the past, open Sales > Order Risk and click **Refresh** (the list is empty until the first refresh). Expect the order with overdue days and reason text. Run the cron from Settings > Technical > Scheduled Actions to test the to-do activity.
 
 If something fails, copy the traceback or the screen and send it back, and it will be fixed.
 
 ## Known limits
 
-No work-centre capacity, calendar days only, BoM line units not converted, advice only (reservations are not changed), refreshing the risk list on menu open scans all confirmed orders.
+No work-centre capacity, calendar days only, BoM line units not converted, advice only (reservations are not changed), refreshing the risk list scans all confirmed orders.

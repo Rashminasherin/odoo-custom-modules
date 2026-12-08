@@ -62,8 +62,8 @@ Known limits: no work-centre capacity yet, BoM component quantities are not UoM-
 - **Make or Buy** advice per line (cheaper option and the per-unit difference).
 - **Priority score** (0-99) = customer tier (set on the partner: 0/10/20/35) + margin (capped 50) + urgency (up to 14 for a near delivery date). When orders compete for scarce stock, they are ranked by it. This is advice only: reservations are not changed.
 
-**Phase 3** - **Sales > Order Risk** lists confirmed orders that still have goods to deliver, scored 0-100: overdue days (5 each, max 40) + share of units not reserved (max 30) + incoming supply arriving after the delivery date or missing (30). Levels: low < 20, medium, high >= 45, critical >= 70. A daily cron (and opening the menu) refreshes it; when an order turns high or critical, the salesperson gets a to-do activity on the order. Filters: High and Critical, My Orders; grouping by level or customer; bar graph.
+**Phase 3** - **Sales > Order Risk** lists confirmed orders that still have goods to deliver, scored 0-100: overdue days (5 each, max 40) + share of units not reserved (max 30) + incoming supply arriving after the delivery date or missing (30). Levels: low < 20, medium, high >= 45, critical >= 70. A daily cron and the **Refresh** button above the list refresh it; when an order turns high or critical, the salesperson gets a to-do activity on the order. Filters: High and Critical, My Orders; grouping by level or customer; bar graph.
 
-Limit: refreshing on menu open scans all confirmed orders, which is fine for small and medium databases; rely on the cron only for very large ones. risk score and alerts dashboard for confirmed orders.
+Limit: Refresh scans all confirmed orders, which is fine for small and medium databases; rely on the cron only for very large ones. risk score and alerts dashboard for confirmed orders.
 
 Tests: `fulfilment_copilot/tests/test_utils.py` (pure Python, also runs under Odoo's test runner).
